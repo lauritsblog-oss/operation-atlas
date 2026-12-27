@@ -16,6 +16,13 @@ while True:
     elif choice == "2":
         resource = input("Enter resource: ").lower()
         amount = int(input("Enter amount: "))
+        
+        try:
+            age = int(input("Enter your age: "))
+        except ValueError:
+            print("Please enter a valid number.")
+        continue    
+        
         add_resource(inventory, resource, amount)
     elif choice == "3":
         resource = input("Enter resource: ").lower()
