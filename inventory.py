@@ -36,9 +36,23 @@ def add_resource(inventory, resource, amount):
         print(f"Resource {resource} not found in inventory.")
 
 
-add_resource(inventory, "water", 500)
-add_resource(inventory, "water", -500)
-add_resource(inventory, "water", 0)
-add_resource(inventory, "gold", 500)
 
-display_inventory(inventory)
+def remove_resource(inventory, resource, amount):
+    if resource not in inventory:
+        print("Resource not found")
+        return
+    
+    if amount <= 0:
+        print("Invalid amount, only positive amounts allowed")
+        return
+
+    if amount > inventory[resource]["quantity"]:
+        print("Can't exceed amount in inventory.")
+        return
+    
+    inventory[resource]["quantity"] -= amount            
+    print(f"New quantity of {resource}: {inventory[resource]["quantity"]} {inventory[resource]["unit"]}")   
+
+
+
+
