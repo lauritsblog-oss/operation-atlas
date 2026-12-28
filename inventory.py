@@ -29,7 +29,7 @@ def add_resource(inventory, resource, amount):
     if resource in inventory:
         if amount > 0:
             inventory[resource]["quantity"] += amount
-            print(f" New quantity of {resource}: {inventory[resource]['quantity']} {inventory[resource]['unit']}")
+            print(f"New quantity of {resource}: {inventory[resource]['quantity']} {inventory[resource]['unit']}")
         else:
             print("Invalid amount, only positive amounts allowed.")
     else:
@@ -53,6 +53,12 @@ def remove_resource(inventory, resource, amount):
     inventory[resource]["quantity"] -= amount            
     print(f"New quantity of {resource}: {inventory[resource]["quantity"]} {inventory[resource]["unit"]}")   
 
+def search_resource(inventory, resource):
+    if resource not in inventory:
+        print(resource, "Not found in inventory")
+        return
+    formatted_name = resource.replace("_", " ").title()
 
-
-
+    print(f"Resource: {formatted_name}")
+    print(f"Quantity: {inventory[resource]["quantity"]}")
+    print(f"Unit: {inventory[resource]["unit"]}")
